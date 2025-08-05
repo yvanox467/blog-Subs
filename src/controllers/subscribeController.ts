@@ -32,6 +32,8 @@ export class SubscribeController {
                     <p>If you didn’t request this, you can <a href="http://yourdomain.com/unsubscribe?email=${email}">unsubscribe here</a>.</p>
                 `,
             });
+
+                return;
             }
             const subscription = await Database.Subscribe.create({
                 email,
