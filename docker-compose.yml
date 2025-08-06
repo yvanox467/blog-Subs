@@ -1,0 +1,34 @@
+
+
+services:
+  app:
+    build: .
+    container_name: blog_app
+    ports:
+      - "5500:5500"
+    volumes:
+      - .:/src/app
+      - /src/app/node_modules
+    
+    depends_on:
+      - postgres
+    env_file:
+      - .env
+    # command: sh -c "npm run build && node dist/index.js"
+
+  postgres:
+    image: postgres:15
+    container_name: blog_db
+    restart: always
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: ${DEV_USERNAME}
+      POSTGRES_PASSWORD: ${DEV_PASSWORD}
+      POSTGRES_HOST: ${DEV_HOST}
+      POSTGRES_DB: ${DEV_DATABASE}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
